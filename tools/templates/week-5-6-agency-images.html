@@ -1,0 +1,406 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<style>
+:root{--navy:#003463;--blue:#0067F8;--sky:#05A1D7;--teal:#15CDD2;--mint:#BAF0F2;--ink:#0B2540;--slate:#4A6178;--bg:#F4F8FC;--line:#D9E4EE}
+*{box-sizing:border-box}
+body{margin:0;background:#888;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.ab{position:relative;width:1080px;height:1350px;margin:0 0 30px;background:var(--bg);overflow:hidden;color:var(--navy)}
+.ab::before{content:"";position:absolute;right:-220px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(21,205,210,.18),rgba(21,205,210,0) 70%)}
+.top{position:absolute;left:72px;right:72px;top:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px;letter-spacing:-.5px;color:var(--navy)}
+.brand img{width:56px;height:56px;border-radius:14px}
+.pill{font-size:20px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fff;padding:12px 22px;border-radius:999px;background:var(--blue)}
+.pill.feature{background:var(--navy)}.pill.insight{background:#0A8F94}.pill.poll{background:var(--sky)}
+.head{position:absolute;left:72px;right:72px;top:190px}
+.kick{font-size:22px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sky);margin-bottom:22px}
+h1{margin:0;font-size:86px;line-height:1.02;font-weight:800;letter-spacing:-3px;color:var(--navy)}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{margin-top:26px;font-size:33px;line-height:1.35;font-weight:500;color:var(--slate);max-width:900px}
+.panel{position:absolute;left:72px;right:72px;bottom:150px;height:620px;border-radius:40px;background:linear-gradient(150deg,#003463 0%,#0A4C8A 100%);overflow:hidden}
+.panel::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:28px 28px}
+.panel>svg,.panel>.in{position:absolute;inset:0;z-index:1}
+.foot{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--line);padding-top:26px}
+.url{font-size:26px;font-weight:700;color:var(--navy)}
+.chip{font-size:22px;font-weight:600;color:var(--navy);background:#fff;border:2px solid var(--line);padding:10px 20px;border-radius:999px}
+.chip b{color:#0A8F94}
+/* panel helpers */
+.in{display:flex;align-items:center;justify-content:center;gap:28px;padding:56px}
+.card{background:#fff;border-radius:28px;color:var(--navy)}
+/* p3 */
+.col{flex:1;height:100%;border-radius:28px;padding:40px 38px}
+.col h3{margin:0 0 26px;font-size:26px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}
+.col li{list-style:none;font-size:30px;font-weight:600;margin:0 0 20px;display:flex;align-items:center;gap:16px}
+.col ul{margin:0;padding:0}
+.ok{width:38px;height:38px;border-radius:50%;background:var(--teal);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pen{width:38px;height:38px;border-radius:50%;background:#F5A623;display:inline-flex;align-items:center;justify-content:center;flex:none}
+/* p4 */
+.opt{flex:1;height:100%;padding:42px 32px;display:flex;flex-direction:column}
+.opt .ic{width:96px;height:96px;border-radius:26px;display:flex;align-items:center;justify-content:center;margin-bottom:30px}
+.opt h4{margin:0 0 14px;font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.opt p{margin:0;font-size:25px;line-height:1.4;color:var(--slate);font-weight:500}
+.opt .tag{margin-top:auto;font-size:20px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky)}
+/* p5 */
+.vote{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.vote .L{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#fff}
+.vote .t{font-size:40px;font-weight:800;letter-spacing:-1px}
+.vote .s{font-size:24px;color:var(--slate);font-weight:600}
+/* carousel */
+.cv h1{font-size:96px}
+.big{position:absolute;left:72px;right:72px;top:420px;bottom:180px;border-radius:40px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:0 70px}
+.code{font-family:"DejaVu Sans Mono",monospace;font-size:46px;color:var(--navy);background:#EEF5FB;border-radius:18px;padding:22px 30px;display:inline-block}
+.arrow{font-size:34px;font-weight:700;color:var(--sky);letter-spacing:2px;text-transform:uppercase;margin:34px 0 18px}
+.render{font-size:150px;color:var(--navy);line-height:1.2}
+.render .katex{font-size:1em}
+.row2{display:flex;gap:40px;align-items:center;justify-content:space-between}
+.num{position:absolute;right:72px;bottom:66px;font-size:24px;font-weight:700;color:var(--slate)}
+.swipe{font-size:26px;font-weight:700;color:var(--blue)}
+</style></head><body>
+<style>
+.pill.trust{background:var(--navy)}
+.steps{margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:26px;align-items:flex-start;font-size:36px;line-height:1.3;font-weight:600;color:var(--navy);margin:0 0 34px}
+.steps li .n{flex:none;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-4px}
+.why{margin-top:12px;border-top:2px solid var(--line);padding-top:30px;font-size:28px;line-height:1.4;color:var(--slate);font-weight:500}
+.why b{color:#0A8F94;letter-spacing:2px;text-transform:uppercase;font-size:22px;display:block;margin-bottom:8px}
+.big.top{justify-content:flex-start;padding-top:60px;top:400px}
+.cv h1{font-size:80px!important;letter-spacing:-2.5px}
+.quote{font-size:52px;line-height:1.25;font-weight:700;letter-spacing:-1px;color:var(--navy)}
+.quote::before{content:"\201C";display:block;font-size:150px;line-height:.6;color:var(--teal);margin-bottom:10px}
+.src{margin-top:40px;font-size:26px;line-height:1.4;color:var(--slate);font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:44px;align-items:stretch}
+.tile{padding:26px 30px;display:flex;flex-direction:column;gap:8px}
+.tile .ic{width:64px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.tile h4{margin:6px 0 0;font-size:34px;font-weight:800;letter-spacing:-.8px}
+.tile p{margin:0;font-size:24px;line-height:1.35;color:var(--slate);font-weight:600}
+.dark{background:linear-gradient(160deg,#003463,#0A4C8A)}
+.dark .brand,.dark h1,.dark .url{color:#fff}.dark h1 em{color:#15CDD2}.dark .sub{color:#BAF0F2}.dark .foot{border-color:rgba(255,255,255,.2)}
+.dark .chip{background:#15CDD2;border-color:#15CDD2}
+.mc{display:flex;align-items:center;gap:22px;background:#fff;border-radius:20px;padding:14px 24px;margin-bottom:16px}
+.mc .L{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;color:#fff}
+.mc .v{flex:none;width:120px;font-size:44px;color:var(--navy)}
+.mc .w{font-size:26px;font-weight:700;color:var(--slate)}
+.mc.right{border:4px solid #15CDD2}.mc.right .w{color:#0A8F94}.mc .v .katex{font-size:.8em}
+.layer{position:absolute;border-radius:30px;display:flex;align-items:flex-start;padding:26px 34px;font-size:30px;font-weight:800}
+.tag2{display:inline-block;font-size:23px;font-weight:700;color:#003463;background:#BAF0F2;padding:10px 20px;border-radius:999px;margin:0 10px 0 0}
+.li2{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:600;color:var(--navy);margin:0 0 22px}
+.no{width:38px;height:38px;border-radius:50%;background:#E8EEF4;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.strike{color:#8EA2B5;text-decoration:line-through;text-decoration-thickness:3px}
+</style>
+</head><body>
+<!-- ===================== WEEK 5 ===================== -->
+<!-- Carousel: 5 retrieval starters -->
+<div class="ab cv" id="r1">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">Lesson starters</div></div>
+ <div class="head" style="top:220px"><div class="kick">Retrieval practice</div><h1>5 starters that make learning <em>stick.</em></h1>
+ <div class="sub">Five-minute routines to open any lesson, built on the research on review and recall.</div></div>
+ <div class="panel" style="height:430px"><div class="in" style="gap:18px;padding:40px">
+  <div class="vote card"><div class="L" style="background:#0067F8;width:96px;height:96px;font-size:40px">01</div><div class="s" style="text-align:center;font-size:24px;color:#003463">Three from<br>yesterday</div></div>
+  <div class="vote card"><div class="L" style="background:#05A1D7;width:96px;height:96px;font-size:40px">02</div><div class="s" style="text-align:center;font-size:24px;color:#003463">Brain<br>dump</div></div>
+  <div class="vote card"><div class="L" style="background:#15CDD2;width:96px;height:96px;font-size:40px">03</div><div class="s" style="text-align:center;font-size:24px;color:#003463">Mixed<br>review</div></div>
+  <div class="vote card"><div class="L" style="background:#0A8F94;width:96px;height:96px;font-size:40px">04</div><div class="s" style="text-align:center;font-size:24px;color:#003463">Everyone<br>answers</div></div>
+  <div class="vote card"><div class="L" style="background:#003463;width:96px;height:96px;font-size:40px">05</div><div class="s" style="text-align:center;font-size:24px;color:#003463">Find the<br>mistake</div></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="r2">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">01 · Starter</div></div>
+ <div class="head"><h1>Three from <em>yesterday.</em></h1></div>
+ <div class="big top"><ul class="steps">
+  <li><span class="n">1</span>Before anything new, ask three short questions on last lesson.</li>
+  <li><span class="n">2</span>Books closed. Every student answers.</li>
+  <li><span class="n">3</span>Reteach the one most students missed.</li></ul>
+  <div class="why"><b>Why it works</b>"Begin a lesson with a short review of previous learning." Rosenshine, Principles of Instruction</div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="r3">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">02 · Starter</div></div>
+ <div class="head"><h1>The two-minute <em>brain dump.</em></h1></div>
+ <div class="big top"><ul class="steps">
+  <li><span class="n">1</span>Books closed: write down everything you remember about the topic.</li>
+  <li><span class="n">2</span>Two minutes on the timer. No talking.</li>
+  <li><span class="n">3</span>Open notes and add what was missing in a different colour.</li></ul>
+  <div class="why"><b>Why it works</b>Pulling ideas out of memory is the practice. The gaps show students what to revise.</div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="r4">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">03 · Starter</div></div>
+ <div class="head"><h1>Yesterday, last week, last <em>month.</em></h1></div>
+ <div class="big top"><ul class="steps">
+  <li><span class="n">1</span>Ask one question from each: yesterday, last week and last month.</li>
+  <li><span class="n">2</span>Older topics come back before they fade.</li></ul>
+  <div class="why"><b>Why it works</b>"Engage students in weekly and monthly review." Rosenshine, Principles of Instruction</div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="r5">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">04 · Starter</div></div>
+ <div class="head"><h1>Every student <em>answers.</em></h1></div>
+ <div class="big top"><ul class="steps">
+  <li><span class="n">1</span>Not just the raised hands. Everyone answers, on a device or a mini whiteboard.</li>
+  <li><span class="n">2</span>Look at all the answers before you move on.</li></ul>
+  <div class="why"><b>Why it works</b>"Ask a large number of questions and check the responses of all students." Rosenshine, Principles of Instruction</div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="r6">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">05 · Starter</div></div>
+ <div class="head"><h1>Find the <em>mistake.</em></h1></div>
+ <div class="big top"><ul class="steps">
+  <li><span class="n">1</span>Show a worked answer with one error hidden in it.</li>
+  <li><span class="n">2</span>Students find it, fix it and explain what went wrong.</li></ul>
+  <div class="why"><b>Why it works</b>To spot the wrong step, students have to recall the right method first.</div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="r7">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">The research</div></div>
+ <div class="head"><h1>Testing beats <em style="white-space:nowrap">re&#8209;reading.</em></h1></div>
+ <div class="big top" style="padding-top:70px">
+  <div class="quote" style="font-size:44px">On the delayed tests, prior testing produced substantially greater retention than studying.</div>
+  <div class="src">Roediger &amp; Karpicke, "Test-enhanced learning", Psychological Science, 2006</div>
+  <div class="why" style="margin-top:36px">A quick quiz is not just a check. It is the learning.</div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv dark" id="r8">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill" style="background:#15CDD2;color:#003463">Try it Monday</div></div>
+ <div class="head" style="top:300px"><h1>Run any starter as a <em>live practice.</em></h1>
+ <div class="sub">Start Session sends the questions to every student's device, and answers are marked instantly.</div></div>
+ <div class="panel" style="height:330px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16)"><div class="in" style="gap:26px">
+  <div class="card" style="padding:28px 34px;font-size:30px;font-weight:800">Write 3 questions</div><div style="color:#15CDD2;font-size:50px;font-weight:800">→</div>
+  <div class="card" style="padding:28px 34px;font-size:30px;font-weight:800">Start Session</div><div style="color:#15CDD2;font-size:50px;font-weight:800">→</div>
+  <div class="card" style="padding:28px 34px;font-size:30px;font-weight:800;color:#0A8F94">Marked instantly</div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Free on every plan</div></div>
+</div>
+
+<!-- W5 Mon FB: trust -->
+<div class="ab" id="p51">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill trust">Trust</div></div>
+ <div class="head"><div class="kick">Student data</div><h1>Where does your students' data <em>live?</em></h1></div>
+ <div class="panel"><div class="in g2">
+  <div class="card tile"><div class="ic" style="background:#0067F8"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" stroke="#fff" stroke-width="3.5" fill="none"/><path d="M5 20h30M20 5c-7 8-7 22 0 30M20 5c7 8 7 22 0 30" stroke="#fff" stroke-width="3" fill="none"/></svg></div><h4>EU infrastructure</h4><p>Data processed under EU/UK GDPR legal bases</p></div>
+  <div class="card tile"><div class="ic" style="background:#0A8F94"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="18" width="24" height="17" rx="4" fill="#fff"/><path d="M13 18v-5a7 7 0 0 1 14 0v5" stroke="#fff" stroke-width="3.5" fill="none"/></svg></div><h4>HTTPS everywhere</h4><p>All traffic is encrypted in transit</p></div>
+  <div class="card tile"><div class="ic" style="background:#05A1D7"><svg width="40" height="40" viewBox="0 0 40 40"><g fill="#fff"><circle cx="9" cy="20" r="4"/><circle cx="20" cy="20" r="4"/><circle cx="31" cy="20" r="4"/></g></svg></div><h4>Hashed passwords</h4><p>Salted bcrypt hashes, and sign-in is rate-limited</p></div>
+  <div class="card tile"><div class="ic" style="background:#003463"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" stroke="#fff" stroke-width="3.5" fill="none"/><path d="M10 10l20 20" stroke="#fff" stroke-width="3.5"/></svg></div><h4>Never sold</h4><p>No selling personal information, and no third-party ads</p></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com/trust</div><div class="chip">Every plan, <b>free included</b></div></div>
+</div>
+
+<!-- W5 Tue FB: check every student -->
+<div class="ab" id="p52">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Insight</div></div>
+ <div class="head"><div class="kick">Checking for understanding</div><h1>Check every student, not just the <em>raised hands.</em></h1></div>
+ <div class="panel"><svg width="936" height="620" viewBox="0 0 936 620" id="grid52">
+  <g transform="translate(56,60)"><rect width="300" height="500" rx="28" fill="#fff" opacity=".1"/>
+   <text x="150" y="60" text-anchor="middle" font-family="Inter" font-size="22" font-weight="700" fill="#BAF0F2" letter-spacing="2">WHAT YOU HEAR</text>
+   <g id="hands"></g>
+   <text x="150" y="455" text-anchor="middle" font-family="Inter" font-size="30" font-weight="800" fill="#fff">3 hands up</text></g>
+  <g transform="translate(386,60)"><rect width="494" height="500" rx="28" fill="#fff"/>
+   <text x="247" y="60" text-anchor="middle" font-family="Inter" font-size="22" font-weight="700" fill="#05A1D7" letter-spacing="2">WHAT'S REALLY HAPPENING</text>
+   <g id="tiles"></g>
+   <text x="247" y="455" text-anchor="middle" font-family="Inter" font-size="30" font-weight="800" fill="#003463">Every student, at a glance</text></g>
+ </svg></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Live Student Grid · Teacher Plus &amp; School</div></div>
+</div>
+
+<!-- W5 Thu FB: poll -->
+<div class="ab" id="p53">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill poll">Your pick</div></div>
+ <div class="head"><div class="kick">Teachers, quick vote</div><h1>Which lesson starter would you try <em>first?</em></h1></div>
+ <div class="panel"><div class="in" style="gap:24px;padding:48px">
+  <div class="vote card"><div class="L" style="background:#15CDD2">A</div><div class="t" style="text-align:center;font-size:36px">Three from<br>yesterday</div><div class="s">quick quiz</div></div>
+  <div class="vote card"><div class="L" style="background:#05A1D7">B</div><div class="t" style="text-align:center;font-size:36px">Brain<br>dump</div><div class="s">books closed</div></div>
+  <div class="vote card"><div class="L" style="background:#0067F8">C</div><div class="t" style="text-align:center;font-size:36px">Mixed<br>review</div><div class="s">old and new</div></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Comment <b>A, B or C</b></div></div>
+</div>
+
+<!-- W5 Fri LI: reports -->
+<div class="ab" id="p54">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill feature">Feature</div></div>
+ <div class="head"><div class="kick">Reports</div><h1>After the lesson, the <em>numbers</em> that matter.</h1></div>
+ <div class="panel"><div class="in" style="flex-direction:column;gap:22px;padding:44px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%">
+   <div class="card tile" style="padding:26px 30px"><h4 style="font-size:30px">Took part</h4><p>How many students joined in</p></div>
+   <div class="card tile" style="padding:26px 30px"><h4 style="font-size:30px">Average score</h4><p>For the whole session</p></div>
+   <div class="card tile" style="padding:26px 30px"><h4 style="font-size:30px;color:#0A8F94">Right first time</h4><p>Who knew it straight away</p></div>
+   <div class="card tile" style="padding:26px 30px"><h4 style="font-size:30px;color:#0067F8">Solved</h4><p>Who got there in the end</p></div>
+  </div>
+  <div style="display:flex;gap:20px;width:100%">
+   <div style="flex:1;border:2px solid rgba(255,255,255,.3);border-radius:22px;padding:20px 26px;color:#fff;font-size:24px;font-weight:700">⬇ CSV · one session</div>
+   <div style="flex:1.4;border:2px solid rgba(255,255,255,.3);border-radius:22px;padding:20px 26px;color:#fff;font-size:24px;font-weight:700">⬇ Excel · whole class, any date range</div>
+  </div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Teacher Plus &amp; School plan</div></div>
+</div>
+
+<!-- ===================== WEEK 6 ===================== -->
+<!-- Carousel: review calendar -->
+<div class="ab cv" id="q1">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">Review calendar</div></div>
+ <div class="head" style="top:220px"><div class="kick">Weekly and monthly review</div><h1>Don't let last month's learning <em>fade.</em></h1>
+ <div class="sub">A simple review rhythm for any subject, from Rosenshine's Principles of Instruction.</div></div>
+ <div class="panel" style="height:420px"><svg width="936" height="420" viewBox="0 0 936 420" id="cal"></svg></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="q2">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">The principle</div></div>
+ <div class="head"><h1>Review on a <em>rhythm.</em></h1></div>
+ <div class="big top" style="padding-top:70px">
+  <div class="quote">Review the previous week's work every Monday and the previous month's work every fourth Monday.</div>
+  <div class="src">Barak Rosenshine, "Principles of Instruction", American Educator, Spring 2012</div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="q3">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">01 · Daily</div></div>
+ <div class="head"><h1>Daily: five minutes on <em>yesterday.</em></h1></div>
+ <div class="big top"><ul class="steps">
+  <li><span class="n">1</span>Open with three quick questions on the last lesson.</li>
+  <li><span class="n">2</span>Books closed, everyone answers.</li></ul>
+  <div class="why"><b>Why it works</b>"Daily review can strengthen previous learning and can lead to fluent recall." Rosenshine</div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="q4">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">02 · Weekly</div></div>
+ <div class="head"><h1>Every Monday: last <em>week.</em></h1></div>
+ <div class="big top"><ul class="steps">
+  <li><span class="n">1</span>Pick the key questions from last week's lessons.</li>
+  <li><span class="n">2</span>Mix them up, so students can't predict what's next.</li>
+  <li><span class="n">3</span>Note what most students missed, and reteach it.</li></ul></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="q5">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill">03 · Monthly</div></div>
+ <div class="head"><h1>Every fourth Monday: last <em>month.</em></h1></div>
+ <div class="big top"><ul class="steps">
+  <li><span class="n">1</span>A longer mixed set from the whole month.</li>
+  <li><span class="n">2</span>Use it to decide what to revisit before the next test.</li></ul></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv" id="q6">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill feature">In ClassKite</div></div>
+ <div class="head"><h1>Bundle it as one <em style="white-space:nowrap">self&#8209;practice.</em></h1></div>
+ <div class="big top"><ul class="steps">
+  <li><span class="n">1</span>Choose "Open several as one self-practice…"</li>
+  <li><span class="n">2</span>Tick last week's practices and name the set.</li>
+  <li><span class="n">3</span>Students revise from their dashboard. Every answer is marked straight away.</li>
+  <li><span class="n">4</span>Close it when you're done.</li></ul>
+  <div class="why" style="margin-top:0">There are no automatic deadlines or reminders: you decide when it's open.</div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="swipe">Swipe →</div></div>
+</div>
+
+<div class="ab cv dark" id="q7">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill" style="background:#15CDD2;color:#003463">Save this</div></div>
+ <div class="head" style="top:330px"><h1>Your review calendar starts <em>Monday.</em></h1>
+ <div class="sub">Opening practice for self-practice is free on every ClassKite plan.</div></div>
+ <div class="panel" style="height:300px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16)"><div class="in" style="gap:22px">
+  <div class="card" style="padding:26px 30px;font-size:30px;font-weight:800">Daily</div><div style="color:#15CDD2;font-size:46px;font-weight:800">+</div>
+  <div class="card" style="padding:26px 30px;font-size:30px;font-weight:800">Weekly</div><div style="color:#15CDD2;font-size:46px;font-weight:800">+</div>
+  <div class="card" style="padding:26px 30px;font-size:30px;font-weight:800;color:#0A8F94">Monthly</div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Free on every plan</div></div>
+</div>
+
+<!-- W6 Mon FB: report cards -->
+<div class="ab" id="p61">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill feature">Feature</div></div>
+ <div class="head"><div class="kick">Report cards</div><h1>Draft. Preview. <em>Publish.</em></h1>
+ <div class="sub">Each published report card is a fixed record with a version number.</div></div>
+ <div class="panel"><div class="in" style="flex-direction:column;gap:22px;padding:44px">
+  <div style="display:flex;gap:20px;width:100%;flex:1">
+   <div class="card opt"><div class="ic" style="background:#05A1D7"><svg width="48" height="48" viewBox="0 0 48 48"><path d="M10 38l4-12 18-18 8 8-18 18z" fill="#fff"/></svg></div><h4>Draft</h4><p>Add your comment to the figures from the Gradebook.</p></div>
+   <div class="card opt"><div class="ic" style="background:#0067F8"><svg width="48" height="48" viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="19" ry="12" stroke="#fff" stroke-width="4" fill="none"/><circle cx="24" cy="24" r="6" fill="#fff"/></svg></div><h4>Preview</h4><p>See the card exactly as the student will.</p></div>
+   <div class="card opt"><div class="ic" style="background:#0A8F94"><svg width="48" height="48" viewBox="0 0 48 48"><path d="M10 25l9 9 19-21" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>Publish</h4><p>The student is told in ClassKite.</p></div>
+  </div>
+  <div style="width:100%;border:2px solid rgba(255,255,255,.3);border-radius:22px;padding:20px 26px;color:#fff;font-size:25px;font-weight:600">Results change later? The card is <b style="color:#15CDD2">marked as needing revision.</b></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Teacher Plus &amp; School plan</div></div>
+</div>
+
+<!-- W6 Tue FB: distractors -->
+<div class="ab" id="p62">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Insight</div></div>
+ <div class="head"><div class="kick">Question design</div><h1>Make every wrong answer <em>tell you something.</em></h1></div>
+ <div class="panel"><div class="in" style="flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:40px 54px">
+  <div style="color:#fff;font-size:30px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:18px">Question: <span class="mcq" data-tex="\tfrac{1}{2}+\tfrac{1}{3}=\,?" style="font-size:46px"></span></div>
+  <div class="mc right"><div class="L" style="background:#15CDD2">A</div><div class="v" data-tex="\dfrac{5}{6}"></div><div class="w">Correct</div></div>
+  <div class="mc"><div class="L" style="background:#F5A623">B</div><div class="v" data-tex="\dfrac{2}{5}"></div><div class="w">Added the tops and the bottoms</div></div>
+  <div class="mc"><div class="L" style="background:#F5A623">C</div><div class="v" data-tex="\dfrac{1}{6}"></div><div class="w">Multiplied instead of adding</div></div>
+  <div class="mc" style="margin:0"><div class="L" style="background:#F5A623">D</div><div class="v" data-tex="\dfrac{2}{6}"></div><div class="w">Changed the bottoms, not the tops</div></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Shuffle mixes the options · <b>every plan</b></div></div>
+</div>
+
+<!-- W6 Wed LI: grading policy -->
+<div class="ab" id="p64">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill feature">For school leaders</div></div>
+ <div class="head"><div class="kick">School-wide Gradebook</div><h1>One grading policy for the <em>whole school.</em></h1></div>
+ <div class="panel"><div class="in" style="display:block;padding:0">
+  <div class="layer" style="left:44px;right:44px;top:44px;bottom:120px;background:#fff;color:#003463">1 · School default</div>
+  <div class="layer" style="left:110px;right:110px;top:120px;bottom:184px;background:#BAF0F2;color:#003463">2 · Grade level and subject</div>
+  <div class="layer" style="left:176px;right:176px;top:196px;bottom:248px;background:#0067F8;color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:10px">3 · Chosen classes<span style="font-size:24px;font-weight:700;color:#BAF0F2">The narrowest one wins</span></div>
+  <div style="position:absolute;left:44px;right:44px;bottom:40px;display:flex;gap:12px"><span class="tag2">Preview first</span><span class="tag2">Roll back</span><span class="tag2">Change history</span></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">School plan</div></div>
+</div>
+
+<!-- W6 Thu FB: fill in the blank -->
+<div class="ab" id="p63">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill poll">Fill the blank</div></div>
+ <div class="head"><div class="kick">Teachers, over to you</div><h1>The best lesson starter I've ever used is…</h1></div>
+ <div class="panel"><svg width="936" height="620" viewBox="0 0 936 620">
+  <g transform="translate(118,70)"><rect width="700" height="470" rx="26" fill="#fff"/>
+   <g stroke="#DDEBF6" stroke-width="3"><line x1="50" y1="120" x2="650" y2="120"/><line x1="50" y1="200" x2="650" y2="200"/><line x1="50" y1="280" x2="650" y2="280"/><line x1="50" y1="360" x2="650" y2="360"/></g>
+   <line x1="90" y1="0" x2="90" y2="470" stroke="#F5A623" stroke-width="3" opacity=".6"/>
+   <text x="120" y="190" font-family="Inter" font-size="40" font-weight="800" fill="#003463">My go-to starter:</text>
+   <line x1="120" y1="272" x2="600" y2="272" stroke="#0067F8" stroke-width="6" stroke-dasharray="18 12" stroke-linecap="round"/>
+   <g transform="translate(560,300) rotate(38)"><rect x="-18" y="-170" width="36" height="170" rx="8" fill="#003463"/><path d="M-18 0 l18 36 l18 -36z" fill="#F5C99A"/><path d="M-6 24 l6 12 l6 -12z" fill="#003463"/><rect x="-18" y="-188" width="36" height="26" rx="7" fill="#0067F8"/></g>
+  </g></svg></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Tell us in the <b>comments</b></div></div>
+</div>
+
+<!-- W6 Fri LI: what students see -->
+<div class="ab" id="p65">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Student view</div></div>
+ <div class="head"><div class="kick">What students see</div><h1>Their own results. Never a <em>class rank.</em></h1></div>
+ <div class="panel"><div class="in" style="align-items:stretch;gap:24px;padding:48px">
+  <div class="col card" style="padding:40px 36px"><h3 style="color:#0A8F94">Students see</h3>
+   <div class="li2"><span class="ok"><svg width="20" height="20"><path d="M3 10 l5 5 l9 -11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Their own grades</div>
+   <div class="li2"><span class="ok"><svg width="20" height="20"><path d="M3 10 l5 5 l9 -11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Their own progress</div>
+   <div class="li2"><span class="ok"><svg width="20" height="20"><path d="M3 10 l5 5 l9 -11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Published report cards</div>
+   <div class="li2"><span class="ok"><svg width="20" height="20"><path d="M3 10 l5 5 l9 -11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Their own private layer</div></div>
+  <div class="col card" style="padding:40px 36px;background:#EEF5FB"><h3 style="color:#4A6178">Students never see</h3>
+   <div class="li2"><span class="no"><svg width="18" height="18"><path d="M3 3l12 12M15 3L3 15" stroke="#8EA2B5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="strike">Classmates' results</span></div>
+   <div class="li2"><span class="no"><svg width="18" height="18"><path d="M3 3l12 12M15 3L3 15" stroke="#8EA2B5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="strike">A class rank</span></div>
+   <div class="li2"><span class="no"><svg width="18" height="18"><path d="M3 3l12 12M15 3L3 15" stroke="#8EA2B5" stroke-width="3" stroke-linecap="round"/></svg></span><span class="strike">Classmates' layers</span></div></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Gradebook: Teacher Plus &amp; School</div></div>
+</div>
+
+<script>
+// P52 hands and tiles
+const hands=document.getElementById('hands');
+[[70,150],[150,210],[230,150]].forEach(([x,y])=>{hands.insertAdjacentHTML('beforeend',`<g transform="translate(${x},${y})"><circle cy="120" r="34" fill="#BAF0F2"/><rect x="-10" y="0" width="20" height="90" rx="10" fill="#BAF0F2"/><circle cy="-6" r="18" fill="#BAF0F2"/></g>`)});
+const tiles=document.getElementById('tiles');const cols={g:'#15CDD2',y:'#F5C04A',r:'#F06A5E',k:'#C9D6E2'};
+const pat='gggygrgggkygggygrgggggyg';
+for(let i=0;i<24;i++){const c=i%6,r=Math.floor(i/6);const x=37+c*72,y=100+r*72;tiles.insertAdjacentHTML('beforeend',`<rect x="${x}" y="${y}" width="58" height="58" rx="14" fill="${cols[pat[i]]}"/>`)}
+tiles.insertAdjacentHTML('beforeend',`<g font-family="Inter" font-size="18" font-weight="700" fill="#4A6178"><circle cx="60" cy="408" r="9" fill="#15CDD2"/><text x="76" y="414">Done</text><circle cx="160" cy="408" r="9" fill="#F5C04A"/><text x="176" y="414">Working</text><circle cx="280" cy="408" r="9" fill="#F06A5E"/><text x="296" y="414">Stuck</text><circle cx="380" cy="408" r="9" fill="#C9D6E2"/><text x="396" y="414">Not started</text></g>`);
+// Q1 calendar: 4 weeks x 5 days
+const cal=document.getElementById('cal');let h='';const days=['MON','TUE','WED','THU','FRI'];
+days.forEach((d,j)=>{h+=`<text x="${150+j*150}" y="62" text-anchor="middle" font-family="Inter" font-size="20" font-weight="700" fill="#BAF0F2" letter-spacing="2">${d}</text>`});
+for(let w=0;w<4;w++){h+=`<text x="40" y="${118+w*76}" font-family="Inter" font-size="20" font-weight="700" fill="#BAF0F2">W${w+1}</text>`;
+ for(let j=0;j<5;j++){const x=95+j*150,y=88+w*76;let fill='#ffffff',op='.14',lab='Daily',tc='#fff';
+  if(j==0){fill='#0067F8';op='1';lab='Last week'}
+  if(j==0&&w==3){fill='#15CDD2';lab='Last month';tc='#003463'}
+  h+=`<rect x="${x}" y="${y}" width="110" height="56" rx="14" fill="${fill}" opacity="${op}"/><text x="${x+55}" y="${y+35}" text-anchor="middle" font-family="Inter" font-size="${j==0?17:18}" font-weight="700" fill="${tc}" opacity="${j==0?1:.75}">${lab}</text>`}}
+cal.innerHTML=h;
+document.querySelectorAll('[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{throwOnError:true}));
+</script>
+</body></html>
