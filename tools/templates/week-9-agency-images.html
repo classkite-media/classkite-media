@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<style>
+:root{--navy:#003463;--blue:#0067F8;--sky:#05A1D7;--teal:#15CDD2;--mint:#BAF0F2;--ink:#0B2540;--slate:#4A6178;--bg:#F4F8FC;--line:#D9E4EE}
+*{box-sizing:border-box}
+body{margin:0;background:#888;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.ab{position:relative;width:1080px;height:1350px;margin:0 0 30px;background:var(--bg);overflow:hidden;color:var(--navy)}
+.ab::before{content:"";position:absolute;right:-220px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(21,205,210,.18),rgba(21,205,210,0) 70%)}
+.top{position:absolute;left:72px;right:72px;top:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px;letter-spacing:-.5px;color:var(--navy)}
+.brand img{width:56px;height:56px;border-radius:14px}
+.pill{font-size:20px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fff;padding:12px 22px;border-radius:999px;background:var(--blue)}
+.pill.feature{background:var(--navy)}.pill.insight{background:#0A8F94}.pill.poll{background:var(--sky)}
+.head{position:absolute;left:72px;right:72px;top:190px}
+.kick{font-size:22px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sky);margin-bottom:22px}
+h1{margin:0;font-size:86px;line-height:1.02;font-weight:800;letter-spacing:-3px;color:var(--navy)}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{margin-top:26px;font-size:33px;line-height:1.35;font-weight:500;color:var(--slate);max-width:900px}
+.panel{position:absolute;left:72px;right:72px;bottom:150px;height:620px;border-radius:40px;background:linear-gradient(150deg,#003463 0%,#0A4C8A 100%);overflow:hidden}
+.panel::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:28px 28px}
+.panel>svg,.panel>.in{position:absolute;inset:0;z-index:1}
+.foot{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--line);padding-top:26px}
+.url{font-size:26px;font-weight:700;color:var(--navy)}
+.chip{font-size:22px;font-weight:600;color:var(--navy);background:#fff;border:2px solid var(--line);padding:10px 20px;border-radius:999px}
+.chip b{color:#0A8F94}
+/* panel helpers */
+.in{display:flex;align-items:center;justify-content:center;gap:28px;padding:56px}
+.card{background:#fff;border-radius:28px;color:var(--navy)}
+/* p3 */
+.col{flex:1;height:100%;border-radius:28px;padding:40px 38px}
+.col h3{margin:0 0 26px;font-size:26px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}
+.col li{list-style:none;font-size:30px;font-weight:600;margin:0 0 20px;display:flex;align-items:center;gap:16px}
+.col ul{margin:0;padding:0}
+.ok{width:38px;height:38px;border-radius:50%;background:var(--teal);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pen{width:38px;height:38px;border-radius:50%;background:#F5A623;display:inline-flex;align-items:center;justify-content:center;flex:none}
+/* p4 */
+.opt{flex:1;height:100%;padding:42px 32px;display:flex;flex-direction:column}
+.opt .ic{width:96px;height:96px;border-radius:26px;display:flex;align-items:center;justify-content:center;margin-bottom:30px}
+.opt h4{margin:0 0 14px;font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.opt p{margin:0;font-size:25px;line-height:1.4;color:var(--slate);font-weight:500}
+.opt .tag{margin-top:auto;font-size:20px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky)}
+/* p5 */
+.vote{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.vote .L{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#fff}
+.vote .t{font-size:40px;font-weight:800;letter-spacing:-1px}
+.vote .s{font-size:24px;color:var(--slate);font-weight:600}
+/* carousel */
+.cv h1{font-size:96px}
+.big{position:absolute;left:72px;right:72px;top:420px;bottom:180px;border-radius:40px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:0 70px}
+.code{font-family:"DejaVu Sans Mono",monospace;font-size:46px;color:var(--navy);background:#EEF5FB;border-radius:18px;padding:22px 30px;display:inline-block}
+.arrow{font-size:34px;font-weight:700;color:var(--sky);letter-spacing:2px;text-transform:uppercase;margin:34px 0 18px}
+.render{font-size:150px;color:var(--navy);line-height:1.2}
+.render .katex{font-size:1em}
+.row2{display:flex;gap:40px;align-items:center;justify-content:space-between}
+.num{position:absolute;right:72px;bottom:66px;font-size:24px;font-weight:700;color:var(--slate)}
+.swipe{font-size:26px;font-weight:700;color:var(--blue)}
+</style></head><body>
+<style>
+.pill.trust{background:var(--navy)}
+.steps{margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:26px;align-items:flex-start;font-size:36px;line-height:1.3;font-weight:600;color:var(--navy);margin:0 0 34px}
+.steps li .n{flex:none;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-4px}
+.why{margin-top:12px;border-top:2px solid var(--line);padding-top:30px;font-size:28px;line-height:1.4;color:var(--slate);font-weight:500}
+.why b{color:#0A8F94;letter-spacing:2px;text-transform:uppercase;font-size:22px;display:block;margin-bottom:8px}
+.big.top{justify-content:flex-start;padding-top:60px;top:400px}
+.cv h1{font-size:80px!important;letter-spacing:-2.5px}
+.quote{font-size:52px;line-height:1.25;font-weight:700;letter-spacing:-1px;color:var(--navy)}
+.quote::before{content:"\201C";display:block;font-size:150px;line-height:.6;color:var(--teal);margin-bottom:10px}
+.src{margin-top:40px;font-size:26px;line-height:1.4;color:var(--slate);font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:44px;align-items:stretch}
+.tile{padding:26px 30px;display:flex;flex-direction:column;gap:8px}
+.tile .ic{width:64px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.tile h4{margin:6px 0 0;font-size:34px;font-weight:800;letter-spacing:-.8px}
+.tile p{margin:0;font-size:24px;line-height:1.35;color:var(--slate);font-weight:600}
+.dark{background:linear-gradient(160deg,#003463,#0A4C8A)}
+.dark .brand,.dark h1,.dark .url{color:#fff}.dark h1 em{color:#15CDD2}.dark .sub{color:#BAF0F2}.dark .foot{border-color:rgba(255,255,255,.2)}
+.dark .chip{background:#15CDD2;border-color:#15CDD2}
+.mc{display:flex;align-items:center;gap:22px;background:#fff;border-radius:20px;padding:14px 24px;margin-bottom:16px}
+.mc .L{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;color:#fff}
+.mc .v{flex:none;width:120px;font-size:44px;color:var(--navy)}
+.mc .w{font-size:26px;font-weight:700;color:var(--slate)}
+.mc.right{border:4px solid #15CDD2}.mc.right .w{color:#0A8F94}.mc .v .katex{font-size:.8em}
+.layer{position:absolute;border-radius:30px;display:flex;align-items:flex-start;padding:26px 34px;font-size:30px;font-weight:800}
+.tag2{display:inline-block;font-size:23px;font-weight:700;color:#003463;background:#BAF0F2;padding:10px 20px;border-radius:999px;margin:0 10px 0 0}
+.li2{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:600;color:var(--navy);margin:0 0 22px}
+.no{width:38px;height:38px;border-radius:50%;background:#E8EEF4;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.strike{color:#8EA2B5;text-decoration:line-through;text-decoration-thickness:3px}
+</style>
+</head><body>
+<style>
+.g3{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:20px;padding:40px}
+.g3 .tile{padding:22px 28px;justify-content:center}
+.g3 .tile h4{margin:0;font-size:33px}
+.g3 .tile p{font-size:24px}
+.fcol{flex:1;height:100%;border-radius:28px;background:#fff;padding:30px 26px;display:flex;flex-direction:column;gap:16px}
+.fcol .lab{font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sky)}
+.fcol h4{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.6px;color:var(--navy);line-height:1.1}
+.bar{height:50px;border-radius:14px;background:#0067F8;display:flex;align-items:center;padding:0 16px;color:#fff;font-size:21px;font-weight:700}
+.bar.blank{background:#fff;border:3px dashed #9DB7CE;color:#7F97AD}
+.fcol .note{margin-top:auto;font-size:22px;line-height:1.35;color:var(--slate);font-weight:600}
+.qcard{display:flex;align-items:center;gap:28px;background:#fff;border-radius:26px;padding:30px 34px;margin-bottom:22px}
+.qcard .n{flex:none;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#fff}
+.qcard .t{font-size:38px;font-weight:800;letter-spacing:-.8px;color:var(--navy);line-height:1.15}
+</style>
+<!-- W9 Mon: six question types -->
+<div class="ab" id="w9-1">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill feature">Question bank</div></div>
+ <div class="head"><div class="kick">Six question types</div><h1>Every answer marked <em>instantly.</em></h1></div>
+ <div class="panel"><div class="g3" style="position:absolute;inset:0;z-index:1">
+  <div class="tile card"><h4>Multiple choice</h4><p>One right option, chosen from several</p></div>
+  <div class="tile card"><h4>True or false</h4><p>A fast check on a single idea</p></div>
+  <div class="tile card"><h4>Fill the blank: word</h4><p>One word, matched exactly</p></div>
+  <div class="tile card"><h4>Fill the blank: number</h4><p>A natural fit for maths answers</p></div>
+  <div class="tile card"><h4>Matching</h4><p>Pair each term with its partner</p></div>
+  <div class="tile card"><h4>Jumbled sentence</h4><p>Put the words back in order</p></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Writing questions: <b>free on Teacher Basic</b></div></div>
+</div>
+
+<!-- W9 Wed: worked examples, then fade -->
+<div class="ab" id="w9-2">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Teaching tip</div></div>
+ <div class="head"><div class="kick">Worked examples</div><h1>Show every step. Then take them <em>away.</em></h1></div>
+ <div class="panel"><div class="in" style="align-items:stretch;gap:22px;padding:44px">
+  <div class="fcol"><div class="lab">1 · I do</div><h4>Full worked example</h4>
+   <div class="bar">Step 1</div><div class="bar">Step 2</div><div class="bar">Step 3</div><div class="bar">Answer</div>
+   <div class="note">You think aloud through every step.</div></div>
+  <div class="fcol"><div class="lab">2 · We do</div><h4>Some steps left blank</h4>
+   <div class="bar">Step 1</div><div class="bar">Step 2</div><div class="bar blank">Step 3 ?</div><div class="bar blank">Answer ?</div>
+   <div class="note">Students fill in the missing steps.</div></div>
+  <div class="fcol"><div class="lab">3 · You do</div><h4>Solve it alone</h4>
+   <div class="bar blank">Step 1 ?</div><div class="bar blank">Step 2 ?</div><div class="bar blank">Step 3 ?</div><div class="bar blank">Answer ?</div>
+   <div class="note">A fresh problem, no support.</div></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Works in <b>any subject</b></div></div>
+</div>
+
+<!-- W9 Fri: end-of-term reflection -->
+<div class="ab" id="w9-3">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill poll">End of term</div></div>
+ <div class="head"><div class="kick">Before the break</div><h1>Three questions to ask yourself this <em>week.</em></h1></div>
+ <div class="panel"><div class="in" style="display:block;padding:52px 56px">
+  <div class="qcard"><div class="n" style="background:#0067F8">1</div><div class="t">What worked best this term?</div></div>
+  <div class="qcard"><div class="n" style="background:#05A1D7">2</div><div class="t">What will I stop doing?</div></div>
+  <div class="qcard"><div class="n" style="background:#15CDD2">3</div><div class="t">What's the one thing I'll try first next term?</div></div>
+ </div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Tell us in the <b>comments</b></div></div>
+</div>
+</body></html>
