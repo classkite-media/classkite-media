@@ -1,0 +1,277 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--navy:#003463;--blue:#0067F8;--sky:#05A1D7;--teal:#15CDD2;--mint:#BAF0F2;--ink:#0B2540;--slate:#4A6178;--bg:#F4F8FC;--line:#D9E4EE}
+*{box-sizing:border-box}
+body{margin:0;background:#888;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.ab{position:relative;width:1080px;height:1350px;margin:0 0 30px;background:var(--bg);overflow:hidden;color:var(--navy)}
+.ab::before{content:"";position:absolute;right:-220px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(21,205,210,.18),rgba(21,205,210,0) 70%)}
+.top{position:absolute;left:72px;right:72px;top:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px;letter-spacing:-.5px;color:var(--navy)}
+.brand img{width:56px;height:56px;border-radius:14px}
+.pill{font-size:20px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fff;padding:12px 22px;border-radius:999px;background:var(--blue)}
+.pill.feature{background:var(--navy)}.pill.insight{background:#0A8F94}.pill.poll{background:var(--sky)}
+.head{position:absolute;left:72px;right:72px;top:190px}
+.kick{font-size:22px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sky);margin-bottom:22px}
+h1{margin:0;font-size:86px;line-height:1.02;font-weight:800;letter-spacing:-3px;color:var(--navy)}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{margin-top:26px;font-size:33px;line-height:1.35;font-weight:500;color:var(--slate);max-width:900px}
+.panel{position:absolute;left:72px;right:72px;bottom:150px;height:620px;border-radius:40px;background:linear-gradient(150deg,#003463 0%,#0A4C8A 100%);overflow:hidden}
+.panel::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:28px 28px}
+.panel>svg,.panel>.in{position:absolute;inset:0;z-index:1}
+.foot{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--line);padding-top:26px}
+.url{font-size:26px;font-weight:700;color:var(--navy)}
+.chip{font-size:22px;font-weight:600;color:var(--navy);background:#fff;border:2px solid var(--line);padding:10px 20px;border-radius:999px}
+.chip b{color:#0A8F94}
+/* panel helpers */
+.in{display:flex;align-items:center;justify-content:center;gap:28px;padding:56px}
+.card{background:#fff;border-radius:28px;color:var(--navy)}
+/* p3 */
+.col{flex:1;height:100%;border-radius:28px;padding:40px 38px}
+.col h3{margin:0 0 26px;font-size:26px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}
+.col li{list-style:none;font-size:30px;font-weight:600;margin:0 0 20px;display:flex;align-items:center;gap:16px}
+.col ul{margin:0;padding:0}
+.ok{width:38px;height:38px;border-radius:50%;background:var(--teal);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pen{width:38px;height:38px;border-radius:50%;background:#F5A623;display:inline-flex;align-items:center;justify-content:center;flex:none}
+/* p4 */
+.opt{flex:1;height:100%;padding:42px 32px;display:flex;flex-direction:column}
+.opt .ic{width:96px;height:96px;border-radius:26px;display:flex;align-items:center;justify-content:center;margin-bottom:30px}
+.opt h4{margin:0 0 14px;font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.opt p{margin:0;font-size:25px;line-height:1.4;color:var(--slate);font-weight:500}
+.opt .tag{margin-top:auto;font-size:20px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky)}
+/* p5 */
+.vote{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.vote .L{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#fff}
+.vote .t{font-size:40px;font-weight:800;letter-spacing:-1px}
+.vote .s{font-size:24px;color:var(--slate);font-weight:600}
+/* carousel */
+.cv h1{font-size:96px}
+.big{position:absolute;left:72px;right:72px;top:420px;bottom:180px;border-radius:40px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:0 70px}
+.code{font-family:"DejaVu Sans Mono",monospace;font-size:46px;color:var(--navy);background:#EEF5FB;border-radius:18px;padding:22px 30px;display:inline-block}
+.arrow{font-size:34px;font-weight:700;color:var(--sky);letter-spacing:2px;text-transform:uppercase;margin:34px 0 18px}
+.render{font-size:150px;color:var(--navy);line-height:1.2}
+.render .katex{font-size:1em}
+.row2{display:flex;gap:40px;align-items:center;justify-content:space-between}
+.num{position:absolute;right:72px;bottom:66px;font-size:24px;font-weight:700;color:var(--slate)}
+.swipe{font-size:26px;font-weight:700;color:var(--blue)}
+</style></head><body>
+<style>
+.pill.trust{background:var(--navy)}
+.steps{margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:26px;align-items:flex-start;font-size:36px;line-height:1.3;font-weight:600;color:var(--navy);margin:0 0 34px}
+.steps li .n{flex:none;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-4px}
+.why{margin-top:12px;border-top:2px solid var(--line);padding-top:30px;font-size:28px;line-height:1.4;color:var(--slate);font-weight:500}
+.why b{color:#0A8F94;letter-spacing:2px;text-transform:uppercase;font-size:22px;display:block;margin-bottom:8px}
+.big.top{justify-content:flex-start;padding-top:60px;top:400px}
+.cv h1{font-size:80px!important;letter-spacing:-2.5px}
+.quote{font-size:52px;line-height:1.25;font-weight:700;letter-spacing:-1px;color:var(--navy)}
+.quote::before{content:"\201C";display:block;font-size:150px;line-height:.6;color:var(--teal);margin-bottom:10px}
+.src{margin-top:40px;font-size:26px;line-height:1.4;color:var(--slate);font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:44px;align-items:stretch}
+.tile{padding:26px 30px;display:flex;flex-direction:column;gap:8px}
+.tile .ic{width:64px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.tile h4{margin:6px 0 0;font-size:34px;font-weight:800;letter-spacing:-.8px}
+.tile p{margin:0;font-size:24px;line-height:1.35;color:var(--slate);font-weight:600}
+.dark{background:linear-gradient(160deg,#003463,#0A4C8A)}
+.dark .brand,.dark h1,.dark .url{color:#fff}.dark h1 em{color:#15CDD2}.dark .sub{color:#BAF0F2}.dark .foot{border-color:rgba(255,255,255,.2)}
+.dark .chip{background:#15CDD2;border-color:#15CDD2}
+.mc{display:flex;align-items:center;gap:22px;background:#fff;border-radius:20px;padding:14px 24px;margin-bottom:16px}
+.mc .L{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;color:#fff}
+.mc .v{flex:none;width:120px;font-size:44px;color:var(--navy)}
+.mc .w{font-size:26px;font-weight:700;color:var(--slate)}
+.mc.right{border:4px solid #15CDD2}.mc.right .w{color:#0A8F94}.mc .v .katex{font-size:.8em}
+.layer{position:absolute;border-radius:30px;display:flex;align-items:flex-start;padding:26px 34px;font-size:30px;font-weight:800}
+.tag2{display:inline-block;font-size:23px;font-weight:700;color:#003463;background:#BAF0F2;padding:10px 20px;border-radius:999px;margin:0 10px 0 0}
+.li2{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:600;color:var(--navy);margin:0 0 22px}
+.no{width:38px;height:38px;border-radius:50%;background:#E8EEF4;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.strike{color:#8EA2B5;text-decoration:line-through;text-decoration-thickness:3px}
+</style>
+</head><body>
+<style>
+.g3{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:20px;padding:40px}
+.g3 .tile{padding:22px 28px;justify-content:center}
+.g3 .tile h4{margin:0;font-size:33px}
+.g3 .tile p{font-size:24px}
+.fcol{flex:1;height:100%;border-radius:28px;background:#fff;padding:30px 26px;display:flex;flex-direction:column;gap:16px}
+.fcol .lab{font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sky)}
+.fcol h4{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.6px;color:var(--navy);line-height:1.1}
+.bar{height:50px;border-radius:14px;background:#0067F8;display:flex;align-items:center;padding:0 16px;color:#fff;font-size:21px;font-weight:700}
+.bar.blank{background:#fff;border:3px dashed #9DB7CE;color:#7F97AD}
+.fcol .note{margin-top:auto;font-size:22px;line-height:1.35;color:var(--slate);font-weight:600}
+.qcard{display:flex;align-items:center;gap:28px;background:#fff;border-radius:26px;padding:30px 34px;margin-bottom:22px}
+.qcard .n{flex:none;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#fff}
+.qcard .t{font-size:38px;font-weight:800;letter-spacing:-.8px;color:var(--navy);line-height:1.15}
+</style>
+
+<style>
+/* Page One campaign device: page tag + folded corner */
+.fold{position:absolute;right:0;top:0;width:96px;height:96px;z-index:5;background:linear-gradient(225deg,#DCE6F0 0 50%,#BAF0F2 50%);box-shadow:-6px 6px 14px rgba(0,52,99,.12)}
+.dark .fold{background:linear-gradient(225deg,#00264A 0 50%,#BAF0F2 50%)}
+.ptag{font-size:20px;font-weight:800;letter-spacing:2px;color:#0A8F94;border:2.5px solid #15CDD2;padding:9px 16px;border-radius:999px;margin-right:14px;background:rgba(255,255,255,.6)}
+.dark .ptag{color:#15CDD2;background:transparent}
+.tr{display:flex;align-items:center;margin-right:40px}
+.dark .kick{color:#15CDD2}
+.n2{font-size:24px;font-weight:700;color:var(--slate)}
+.dark .n2,.dark .swipe{color:#BAF0F2}
+.h2{margin:0;font-size:74px;line-height:1.04;font-weight:800;letter-spacing:-2.5px;color:var(--navy)}
+.h2 em{font-style:normal;color:var(--blue)}
+.body{font-size:42px;line-height:1.38;font-weight:500;color:var(--ink)}
+.body b{font-weight:800;color:var(--navy)}
+.srcline{margin-top:34px;border-top:2px solid var(--line);padding-top:26px;font-size:25px;line-height:1.4;color:var(--slate);font-weight:600}
+.srcline b{display:block;color:#0A8F94;letter-spacing:2px;text-transform:uppercase;font-size:21px;margin-bottom:6px}
+.bigc{position:absolute;left:72px;right:72px;top:470px;bottom:170px;border-radius:40px;background:#fff;border:2px solid var(--line);padding:64px 70px;display:flex;flex-direction:column;justify-content:center}
+.headc{position:absolute;left:72px;right:72px;top:200px}
+.spine{flex:1;height:100%;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0;color:#fff;font-weight:800}
+.spine .v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:30px;letter-spacing:1px}
+.spine .k{font-size:34px}
+.ans{display:flex;align-items:center;gap:26px;background:#fff;border-radius:24px;padding:22px 30px;margin-bottom:20px}
+.ans .L{flex:none;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#fff}
+.ans .t{font-size:36px;font-weight:800;letter-spacing:-.6px;color:var(--navy)}
+.ans .s{font-size:24px;font-weight:600;color:var(--slate);margin-top:4px}
+.conf{flex:1;border-radius:26px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px}
+.conf .L{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:#fff}
+.conf .t{font-size:30px;font-weight:800;color:var(--navy)}
+.ruled{background:#fff;border-radius:28px;position:absolute;inset:46px;background-image:repeating-linear-gradient(#fff 0 86px,#BAF0F2 86px 89px);padding:30px 60px}
+.ruled .ln{height:89px;display:flex;align-items:flex-end;padding-bottom:12px;font-size:40px;font-weight:700;color:var(--navy)}
+.ruled .num{position:static;font-size:40px;font-weight:800;color:#15CDD2;margin-right:24px}
+.cursor{display:inline-block;width:6px;height:52px;background:#0067F8;margin-left:8px;vertical-align:-8px}
+.slip{position:absolute;left:110px;right:110px;top:470px;height:640px;background:#FBFCFE;border-radius:14px;transform:rotate(-2.2deg);box-shadow:0 30px 60px rgba(0,0,0,.35);padding:56px 64px;color:var(--navy)}
+.slip h3{margin:0 0 6px;font-size:26px;letter-spacing:4px;text-transform:uppercase;color:#0A8F94}
+.slip .t{font-size:40px;line-height:1.5;font-weight:600}
+.slip .blank{display:inline-block;width:250px;border-bottom:3px solid var(--navy);height:34px}
+.slip .sig{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:58px;color:#0A8F94;margin-top:22px}
+.slip .tear{position:absolute;left:0;right:0;bottom:96px;border-top:4px dashed #9DB7CE}
+.slip .stub{position:absolute;left:64px;right:64px;bottom:30px;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate)}
+.cols2{display:flex;gap:26px;height:100%;padding:46px}
+.cols2 .c{flex:1;border-radius:26px;background:#fff;padding:36px 34px}
+.cols2 h4{margin:0 0 22px;font-size:24px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}
+.cols2 .li2{font-size:30px}
+.blk{width:58px;height:58px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:#fff;margin:4px}
+.res{display:flex;align-items:center;gap:24px;background:#fff;border-radius:20px;padding:15px 28px;margin-bottom:13px;font-size:31px;font-weight:700;color:#8EA2B5}
+.res span.x{text-decoration:line-through;text-decoration-color:#15CDD2;text-decoration-thickness:5px}
+.res .n{flex:none;width:52px;height:52px;border-radius:50%;background:#15CDD2;color:#003463;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.bigc .steps li{font-size:42px;margin-bottom:40px}
+.bigc .steps li .n{width:64px;height:64px;font-size:30px}
+.lab2{font-size:24px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--sky);margin-bottom:22px}
+</style>
+<div class="ab dark" id="p01"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.01</span><div class="pill poll">Common Room</div></div></div>
+<div class="head" style="top:200px"><div class="kick">Page One · Official paperwork</div><h1>Your permission slip to close the <em>laptop.</em></h1></div>
+<div class="slip"><h3>Permission slip</h3>
+<div class="t">I, <span class="blank"></span>, have permission to close the laptop, ignore the marking pile and rest until January.</div>
+<div class="sig">Signed, ClassKite</div><div class="tear"></div><div class="stub">Return to: page one, January</div></div>
+<div class="foot"><div class="url">classkite.com</div><div class="chip">Tag a colleague who <b>needs this</b></div></div></div>
+
+<div class="ab dark" id="p02-01"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.02</span><div class="pill insight">Staffroom Science</div></div></div><div class="head" style="top:200px"><div class="kick">Page One · Research for January</div><h1>Start January with a test they're meant to <em>fail.</em></h1><div class=sub>What one study found, and how to try it in your first lesson back.</div></div><div class="panel" style="height:380px"><div class="in" style="gap:22px;padding:40px"><div class="ans" style="flex:1;margin:0;flex-direction:column;align-items:flex-start;gap:14px;padding:28px"><div class="L" style="background:#0067F8">Q1</div><div class="t">?</div><div class="s">Before the lesson</div></div><div class="ans" style="flex:1;margin:0;flex-direction:column;align-items:flex-start;gap:14px;padding:28px"><div class="L" style="background:#05A1D7">Q2</div><div class="t">?</div><div class="s">Before the lesson</div></div><div class="ans" style="flex:1;margin:0;flex-direction:column;align-items:flex-start;gap:14px;padding:28px"><div class="L" style="background:#15CDD2">Q3</div><div class="t">?</div><div class="s">Before the lesson</div></div></div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">1/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p02-02"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.02</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">The finding</div><h2 class="h2">Trying first helped people remember <em>more.</em></h2></div><div class="bigc"><div class="body">In five experiments, adults who answered questions about a text <b>before</b> reading it remembered more afterwards than people given extra reading time. It held even for questions they first got wrong.</div><div class="srcline"><b>Source</b>Richland, Kornell &amp; Kao (2009), Journal of Experimental Psychology: Applied</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">2/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p02-03"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.02</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">Why it matters</div><h2 class="h2">A wrong first guess isn't <em>wasted.</em></h2></div><div class="bigc"><div class="quote" style="font-size:46px">Unsuccessful attempts to recall an answer can still help later learning.</div><div class="src">The authors' conclusion, in our words</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">3/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p02-04"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.02</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">Try it · Step 1</div><h2 class="h2">Three questions <em>before</em> you teach.</h2></div><div class="bigc"><ul class="steps"><li><span class="n">1</span><span>On the new topic, at the start of the lesson.</span></li><li><span class="n">2</span><span>No marks. Nothing is recorded against them.</span></li><li><span class="n">3</span><span>Tell the class wrong answers are expected.</span></li></ul></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">4/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p02-05"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.02</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">Try it · Step 2</div><h2 class="h2">Teach. Then ask the same three <em>again.</em></h2></div><div class="bigc"><ul class="steps"><li><span class="n">1</span><span>Teach the topic as planned.</span></li><li><span class="n">2</span><span>End the lesson with the same three questions.</span></li><li><span class="n">3</span><span>Compare: what moved, and what still needs work?</span></li></ul></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">5/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p02-06"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.02</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">Honest note</div><h2 class="h2">Treat it as an <em>experiment.</em></h2></div><div class="bigc"><div class="body">The study used adult readers, not Grade 6-12 classes. In ClassKite, put the three questions in a practice and run it live. <b>Answers are marked instantly.</b></div></div><div class="foot"><div class="url">classkite.com</div><div class="chip">Live practice: <b>free on every plan</b></div></div></div>
+
+<div class="ab dark" id="p03-01"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.03</span><div class="pill ">The Playbook</div></div></div><div class="head" style="top:200px"><div class="kick">Page One · Holiday reading</div><h1>Six ClassKite reads for a slow <em>afternoon.</em></h1><div class=sub>A short reading list from the ClassKite blog.</div></div><div class="panel" style="height:520px"><div class="in" style="gap:18px;padding:44px 50px"><div class="spine" style="background:#0067F8;color:#fff"><div class="k">1</div><div class="v">Teacher guide</div></div><div class="spine" style="background:#05A1D7;color:#fff"><div class="k">2</div><div class="v">Quiz conditions</div></div><div class="spine" style="background:#15CDD2;color:#fff"><div class="k">3</div><div class="v">Auto-marking</div></div><div class="spine" style="background:#0A8F94;color:#fff"><div class="k">4</div><div class="v">Annotate once</div></div><div class="spine" style="background:#BAF0F2;color:#003463"><div class="k">5</div><div class="v">Exit tickets</div></div><div class="spine" style="background:#FFFFFF;color:#003463"><div class="k">6</div><div class="v">AI drafts</div></div></div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">1/7 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p03-02"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.03</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Read 1 of 6</div><h2 class="h2">The complete ClassKite guide for teachers</h2></div><div class="bigc"><div class="body">From your first class to live insight, every step in order.</div><div class="srcline"><b>Where</b>classkite.com/blog</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">2/7 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p03-03"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.03</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Read 2 of 6</div><h2 class="h2">Quiz conditions, honestly</h2></div><div class="bigc"><div class="body">Discouraging AI shortcuts in class quizzes, and why a flag is a conversation, not a verdict.</div><div class="srcline"><b>Where</b>classkite.com/blog</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">3/7 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p03-04"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.03</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Read 3 of 6</div><h2 class="h2">What auto-marking can (and can't) do</h2></div><div class="bigc"><div class="body">Where instant marking saves time, and where your judgement still matters.</div><div class="srcline"><b>Where</b>classkite.com/blog</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">4/7 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p03-05"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.03</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Read 4 of 6</div><h2 class="h2">Annotate once, reuse next year</h2></div><div class="bigc"><div class="body">A marked-up lesson workflow. The one to read before January if you teach from PDFs.</div><div class="srcline"><b>Where</b>classkite.com/blog</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">5/7 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p03-06"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.03</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Read 5 of 6</div><h2 class="h2">Exit tickets that mark themselves</h2></div><div class="bigc"><div class="body">Quick checks for understanding before the bell.</div><div class="srcline"><b>Where</b>classkite.com/blog</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">6/7 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p03-07"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.03</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Read 6 of 6</div><h2 class="h2">AI drafts, teacher decides</h2></div><div class="bigc"><div class="body">Why reviewing AI drafts beats auto-generated quizzes.</div><div class="srcline"><b>Where</b>classkite.com/blog</div></div><div class="foot"><div class="url">classkite.com</div><div class="n2">7/7</div></div></div>
+
+<div class="ab" id="p04"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.04</span><div class="pill poll">Common Room</div></div></div>
+<div class="head"><div class="kick">Be honest</div><h1>What does your break <em>actually</em> look like?</h1></div>
+<div class="panel" style="height:640px"><div class="in" style="display:block;padding:48px 52px"><div class="ans"><div class="L" style="background:#15CDD2">A</div><div><div class="t">Fully off</div><div class="s">The laptop is in a drawer</div></div></div><div class="ans"><div class="L" style="background:#05A1D7">B</div><div><div class="t">A little planning, then off</div><div class="s">An hour or two, tops</div></div></div><div class="ans"><div class="L" style="background:#0067F8">C</div><div><div class="t">Finishing the marking pile</div><div class="s">It won't mark itself</div></div></div><div class="ans"><div class="L" style="background:#003463">D</div><div><div class="t">Planning January properly</div><div class="s">Page one is ready</div></div></div></div></div>
+<div class="foot"><div class="url">classkite.com</div><div class="chip">Reply with a <b>letter</b></div></div></div>
+
+<div class="ab" id="p05-01"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.05</span><div class="pill insight">Staffroom Science</div></div></div>
+<div class="head"><div class="kick">A 10-second routine</div><h1>The confident wrong answer is the one worth <em>catching.</em></h1></div>
+<div class="panel" style="height:560px"><div class="in" style="flex-direction:column;align-items:stretch;gap:24px;padding:46px 52px">
+<div style="color:#BAF0F2;font-size:30px;font-weight:700">Before you reveal the answer, ask: <span style="color:#fff">"How sure are you?"</span></div>
+<div style="display:flex;gap:22px;flex:1"><div class="conf"><div class="L" style="background:#15CDD2">1</div><div class="t">Guessing</div></div><div class="conf"><div class="L" style="background:#05A1D7">2</div><div class="t">Fairly sure</div></div><div class="conf"><div class="L" style="background:#0067F8">3</div><div class="t">Certain</div></div></div>
+<div style="color:#fff;font-size:30px;font-weight:700">Then correct the confident mistakes out loud.</div></div></div>
+<div class="foot"><div class="url">classkite.com</div><div class="chip">Butterfield &amp; Metcalfe, <b>2001</b></div></div></div>
+
+<div class="ab" id="p05-02"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.05</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">The finding</div><h2 class="h2">Confident errors were more likely to be <em>fixed.</em></h2></div><div class="bigc"><div class="body">When people were corrected, the errors they had made with <b>high confidence</b> were more likely to be fixed than the ones they had guessed.</div><div class="srcline"><b>Source</b>Butterfield &amp; Metcalfe (2001), Journal of Experimental Psychology: Learning, Memory, and Cognition</div></div><div class="foot"><div class="url">classkite.com</div><div class="chip">ClassKite practice: <b>marked instantly</b></div></div></div>
+
+<div class="ab dark" id="p06"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.06</span><div class="pill trust">Inside ClassKite</div></div></div>
+<div class="head"><div class="kick">From all of us at ClassKite</div><h1>However you're spending today: thank you for this <em>term.</em></h1></div>
+<div class="panel" style="height:560px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16)"><svg viewBox="0 0 936 640" width="100%" height="100%"><g fill="#fff" opacity=".8">
+<circle cx="90" cy="90" r="4"/><circle cx="210" cy="180" r="3"/><circle cx="330" cy="70" r="5"/><circle cx="160" cy="400" r="3"/><circle cx="820" cy="120" r="4"/><circle cx="760" cy="300" r="3"/><circle cx="880" cy="480" r="5"/><circle cx="420" cy="520" r="3"/><circle cx="60" cy="560" r="4"/></g>
+<path d="M560 110 L680 230 L560 420 L440 230 Z" fill="#15CDD2"/><path d="M560 110 L560 420 M440 230 L680 230" stroke="#003463" stroke-width="6"/>
+<path d="M560 420 C 520 480, 600 520, 540 580 S 470 620, 430 640" stroke="#BAF0F2" stroke-width="5" fill="none"/>
+<g fill="#BAF0F2"><circle cx="545" cy="470" r="8"/><circle cx="570" cy="530" r="8"/><circle cx="510" cy="595" r="8"/></g></svg></div>
+<div class="foot"><div class="url">classkite.com</div><div class="chip">Celebrating, resting or <b>still teaching</b></div></div></div>
+
+<div class="ab" id="p08"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.08</span><div class="pill poll">Common Room</div></div></div>
+<div class="head"><div class="kick">Page One · 2027</div><h1>Your 2027 classroom in one <em>word.</em></h1></div>
+<div class="panel" style="height:620px"><div class="ruled" style="z-index:1">
+<div class="ln" style="color:#4A6178;font-size:30px">Ours:</div><div class="ln" style="font-size:56px">clearer</div>
+<div class="ln" style="color:#4A6178;font-size:30px">Yours:</div><div class="ln"><span class="cursor"></span></div></div></div>
+<div class="foot"><div class="url">classkite.com</div><div class="chip">One word in the <b>comments</b></div></div></div>
+
+<div class="ab" id="p09-01"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.09</span><div class="pill ">The Playbook</div></div></div><div class="head" style="top:200px"><div class="kick">Page One · January set-up</div><h1>Set up January without <span class="strike" style="color:#8EA2B5">rebuilding</span> a <em>thing.</em></h1></div><div class="panel" style="height:470px"><div class="in" style="gap:30px;padding:46px">
+<div class="card" style="flex:1;padding:34px 30px"><div class="lab2">Last term</div><div style="font-size:36px;font-weight:800">Grade 8 Science</div><div style="margin-top:18px;font-size:26px;color:#4A6178;font-weight:600">Topics, sections, PDFs, questions</div></div>
+<div style="color:#15CDD2;font-size:30px;font-weight:800;text-align:center">COPY<br><span style="font-size:70px">→</span></div>
+<div class="card" style="flex:1;padding:34px 30px;border:4px solid #15CDD2"><div class="lab2" style="color:#0A8F94">January</div><div style="font-size:36px;font-weight:800">Grade 8 Science</div><div style="margin-top:18px;font-size:26px;color:#4A6178;font-weight:600">New join code. No students or scores yet.</div></div></div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">1/8 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p09-02"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.09</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Step 1 · Copy class</div><h2 class="h2">Copy last term's <em>class.</em></h2></div><div class="bigc"><ul class="steps"><li><span class="n">1</span><span>Pick a new or existing class.</span></li><li><span class="n">2</span><span>Choose under <b>"What to copy"</b>.</span></li><li><span class="n">3</span><span>Check the <b>"This will create"</b> panel.</span></li><li><span class="n">4</span><span>Confirm.</span></li></ul></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">2/8 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p09-03"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.09</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Step 2 · Start clean</div><h2 class="h2">Students and scores never <em>copy.</em></h2></div>
+<div class="panel" style="top:470px;bottom:170px;height:auto"><div class="cols2" style="position:absolute;inset:0;z-index:1">
+<div class="c"><h4 style="color:#0A8F94">Copies</h4><div class="li2"><span class="ok"></span>What you tick under "What to copy"</div><div class="li2" style="margin-top:30px;color:#4A6178;font-size:26px">The new class gets its own join code.</div></div>
+<div class="c"><h4 style="color:#4A6178">Never copies</h4><div class="li2"><span class="no"></span>Students</div><div class="li2"><span class="no"></span>Their work</div><div class="li2"><span class="no"></span>Sessions</div><div class="li2"><span class="no"></span>Scores</div></div></div></div>
+<div class="foot"><div class="url">classkite.com</div><div class="swipe">3/8 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p09-04"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.09</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Step 3 · Hidden until shared</div><h2 class="h2">Nothing shows to students until you <em>share.</em></h2></div><div class="bigc"><div class="body">Students see nothing in the new class until you share it, unless you tick <b>"Also copy what is shared with students"</b>.</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">4/8 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p09-05"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.09</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Step 4 · Students in</div><h2 class="h2">Join code or class <em>list.</em></h2></div><div class="bigc"><ul class="steps"><li><span class="n">1</span><span><b>Join code:</b> students use Join a Class with your class join code.</span></li><li><span class="n">2</span><span><b>Import List:</b> fill in the .xlsx template, up to 100 students at a time.</span></li></ul></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">5/8 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p09-06"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.09</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Step 5 · First section</div><h2 class="h2">Share your first <em>page.</em></h2></div><div class="bigc"><ul class="steps"><li><span class="n">1</span><span>Drop the PDF in the section's <b>Examples</b> tab.</span></li><li><span class="n">2</span><span>Press <b>Share with Students</b>.</span></li></ul></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">6/8 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p09-07"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.09</span><div class="pill ">The Playbook</div></div></div><div class="headc"><div class="kick">Honest notes</div><h2 class="h2">Two things to <em>know.</em></h2></div><div class="bigc"><ul class="steps"><li><span class="n">1</span><span>There's no year-rollover button, so you copy class by class.</span></li><li><span class="n">2</span><span>Classes, rosters and Copy class work on every plan, including the free Teacher Basic (5 topics per class).</span></li></ul></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">7/8 &nbsp;Swipe →</div></div></div>
+
+<div class="ab dark" id="p09-08"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.09</span><div class="pill ">The Playbook</div></div></div>
+<div class="head" style="top:330px"><div class="kick">Page One</div><h1>Start January on page <em>one.</em></h1><div class="sub">Free for teachers to start. Students never need to pay.</div></div>
+<div class="panel" style="height:300px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16)"><div class="in"><div class="card" style="padding:30px 44px;font-size:40px;font-weight:800">classkite.com</div></div></div>
+<div class="foot"><div class="url">classkite.com</div><div class="n2">8/8</div></div></div>
+
+<div class="ab" id="p10"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.10</span><div class="pill poll">Common Room</div></div></div>
+<div class="head"><div class="kick">Crowdsourced</div><h1>What's the first thing you do in the first lesson <em>back?</em></h1></div>
+<div class="panel" style="height:600px"><div class="ruled" style="z-index:1">
+<div class="ln" style="font-size:30px;color:#4A6178;letter-spacing:3px;text-transform:uppercase">First lesson back</div>
+<div class="ln"><span class="num">1</span></div><div class="ln"><span class="num">2</span></div><div class="ln"><span class="num">3</span></div>
+<div class="ln" style="font-size:26px;color:#4A6178">Best answers feature on page fourteen, with permission.</div></div></div>
+<div class="foot"><div class="url">classkite.com</div><div class="chip">Reply in <b>one line</b></div></div></div>
+
+<div class="ab" id="p11-01"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.11</span><div class="pill insight">Staffroom Science</div></div></div><div class="head" style="top:200px"><div class="kick">Page One · Research for January</div><h1>Mixed practice feels worse and works <em>better.</em></h1></div><div class="panel" style="height:470px"><div class="in" style="flex-direction:column;align-items:flex-start;gap:20px;padding:46px 56px">
+<div style="color:#BAF0F2;font-size:24px;font-weight:800;letter-spacing:3px">BLOCKED</div><div><span class="blk" style="background:#0067F8">A</span><span class="blk" style="background:#0067F8">A</span><span class="blk" style="background:#0067F8">A</span><span class="blk" style="background:#0067F8">A</span><span class="blk" style="background:#05A1D7">B</span><span class="blk" style="background:#05A1D7">B</span><span class="blk" style="background:#05A1D7">B</span><span class="blk" style="background:#05A1D7">B</span><span class="blk" style="background:#15CDD2">C</span><span class="blk" style="background:#15CDD2">C</span><span class="blk" style="background:#15CDD2">C</span><span class="blk" style="background:#15CDD2">C</span></div>
+<div style="color:#BAF0F2;font-size:24px;font-weight:800;letter-spacing:3px;margin-top:10px">MIXED</div><div><span class="blk" style="background:#0067F8">A</span><span class="blk" style="background:#15CDD2">C</span><span class="blk" style="background:#05A1D7">B</span><span class="blk" style="background:#0067F8">A</span><span class="blk" style="background:#05A1D7">B</span><span class="blk" style="background:#15CDD2">C</span><span class="blk" style="background:#15CDD2">C</span><span class="blk" style="background:#0067F8">A</span><span class="blk" style="background:#05A1D7">B</span><span class="blk" style="background:#15CDD2">C</span><span class="blk" style="background:#05A1D7">B</span><span class="blk" style="background:#0067F8">A</span></div></div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">1/5 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p11-02"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.11</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">The study</div><h2 class="h2">Shuffled practice won a week <em>later.</em></h2></div><div class="bigc"><div class="body">College students practised several kinds of maths problem, either one kind at a time or shuffled together. A week later, the shuffled group did <b>far better</b> on the test.</div><div class="srcline"><b>Source</b>Rohrer &amp; Taylor (2007), Instructional Science</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">2/5 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p11-03"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.11</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">Why it feels worse</div><h2 class="h2">Mixing makes students choose the <em>method.</em></h2></div><div class="bigc"><div class="body">Every problem asks: which approach fits this one? Practice feels harder, and that's the point.</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">3/5 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p11-04"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.11</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">Try it in January</div><h2 class="h2">One review set. Three topics, <em>mixed.</em></h2></div><div class="bigc"><ul class="steps"><li><span class="n">1</span><span>Pick three topics from last term.</span></li><li><span class="n">2</span><span>Put their questions in one review set.</span></li><li><span class="n">3</span><span>Students revise them together, not one by one.</span></li></ul></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">4/5 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p11-05"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.11</span><div class="pill insight">Staffroom Science</div></div></div><div class="headc"><div class="kick">In ClassKite</div><h2 class="h2">Bundle practices into one <em>set.</em></h2></div><div class="bigc"><ul class="steps"><li><span class="n">1</span><span>Choose <b>Open several as one self-practice</b>.</span></li><li><span class="n">2</span><span>Tick the practices and name the set.</span></li><li><span class="n">3</span><span>Students revise it from their dashboard.</span></li></ul><div class="srcline"><b>Honest note</b>The study used college students, so treat it as an idea to test with your class.</div></div><div class="foot"><div class="url">classkite.com</div><div class="chip">Self-practice: <b>free on every plan</b></div></div></div>
+
+<div class="ab" id="p12-01"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.12</span><div class="pill trust">Inside ClassKite</div></div></div><div class="head" style="top:200px"><div class="kick">Our 2027 resolutions</div><h1>Five things we'll keep refusing to <em>do.</em></h1></div><div class="panel" style="height:580px"><div class="in" style="display:block;padding:40px 48px"><div class="res"><div class="n">1</div><span class="x">Rank students against each other</span></div><div class="res"><div class="n">2</div><span class="x">Let AI mark or assign work</span></div><div class="res"><div class="n">3</div><span class="x">Call a flag proof of cheating</span></div><div class="res"><div class="n">4</div><span class="x">Sell data or show ads</span></div><div class="res"><div class="n">5</div><span class="x">Charge students</span></div></div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">1/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p12-02"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.12</span><div class="pill trust">Inside ClassKite</div></div></div><div class="headc"><div class="kick">We won't · 1 of 5</div><h2 class="h2">Rank students against each <em>other.</em></h2></div><div class="bigc"><div class="body">There is no class rank. Students see their own results.</div><div class="srcline"><b>On the site</b>classkite.com/features/gradebook</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">2/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p12-03"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.12</span><div class="pill trust">Inside ClassKite</div></div></div><div class="headc"><div class="kick">We won't · 2 of 5</div><h2 class="h2">Let AI mark or assign <em>work.</em></h2></div><div class="bigc"><div class="body">Marking is deterministic. The AI never assigns anything, and every AI draft is reviewed by the teacher.</div><div class="srcline"><b>On the site</b>classkite.com/features/ai-tools-for-teachers</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">3/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p12-04"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.12</span><div class="pill trust">Inside ClassKite</div></div></div><div class="headc"><div class="kick">We won't · 3 of 5</div><h2 class="h2">Call a quiz flag proof of <em>cheating.</em></h2></div><div class="bigc"><div class="body">"A flag is a conversation, not a verdict."</div><div class="srcline"><b>On the site</b>classkite.com/features/quiz-conditions</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">4/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p12-05"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.12</span><div class="pill trust">Inside ClassKite</div></div></div><div class="headc"><div class="kick">We won't · 4 of 5</div><h2 class="h2">Sell personal data or show <em>ads.</em></h2></div><div class="bigc"><div class="body">No selling of personal information, and no third-party ads.</div><div class="srcline"><b>On the site</b>classkite.com/trust</div></div><div class="foot"><div class="url">classkite.com</div><div class="swipe">5/6 &nbsp;Swipe →</div></div></div>
+
+<div class="ab" id="p12-06"><div class="fold"></div><div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="tr"><span class="ptag">p.12</span><div class="pill trust">Inside ClassKite</div></div></div><div class="headc"><div class="kick">We won't · 5 of 5</div><h2 class="h2">Charge <em>students.</em></h2></div><div class="bigc"><div class="body">Students never pay. Plans cover teachers only.</div><div class="srcline"><b>On the site</b>classkite.com/pricing</div></div><div class="foot"><div class="url">classkite.com</div><div class="n2">6/6</div></div></div>
+</body></html>
