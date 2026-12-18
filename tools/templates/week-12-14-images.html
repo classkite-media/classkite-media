@@ -1,0 +1,172 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--navy:#003463;--blue:#0067F8;--sky:#05A1D7;--teal:#15CDD2;--mint:#BAF0F2;--ink:#0B2540;--slate:#4A6178;--bg:#F4F8FC;--line:#D9E4EE}
+*{box-sizing:border-box}
+body{margin:0;background:#888;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.ab{position:relative;width:1080px;height:1350px;margin:0 0 30px;background:var(--bg);overflow:hidden;color:var(--navy)}
+.ab::before{content:"";position:absolute;right:-220px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(21,205,210,.18),rgba(21,205,210,0) 70%)}
+.top{position:absolute;left:72px;right:72px;top:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px;letter-spacing:-.5px;color:var(--navy)}
+.brand img{width:56px;height:56px;border-radius:14px}
+.pill{font-size:20px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fff;padding:12px 22px;border-radius:999px;background:var(--blue)}
+.pill.feature{background:var(--navy)}.pill.insight{background:#0A8F94}.pill.poll{background:var(--sky)}
+.head{position:absolute;left:72px;right:72px;top:190px}
+.kick{font-size:22px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sky);margin-bottom:22px}
+h1{margin:0;font-size:86px;line-height:1.02;font-weight:800;letter-spacing:-3px;color:var(--navy)}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{margin-top:26px;font-size:33px;line-height:1.35;font-weight:500;color:var(--slate);max-width:900px}
+.panel{position:absolute;left:72px;right:72px;bottom:150px;height:620px;border-radius:40px;background:linear-gradient(150deg,#003463 0%,#0A4C8A 100%);overflow:hidden}
+.panel::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:28px 28px}
+.panel>svg,.panel>.in{position:absolute;inset:0;z-index:1}
+.foot{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--line);padding-top:26px}
+.url{font-size:26px;font-weight:700;color:var(--navy)}
+.chip{font-size:22px;font-weight:600;color:var(--navy);background:#fff;border:2px solid var(--line);padding:10px 20px;border-radius:999px}
+.chip b{color:#0A8F94}
+/* panel helpers */
+.in{display:flex;align-items:center;justify-content:center;gap:28px;padding:56px}
+.card{background:#fff;border-radius:28px;color:var(--navy)}
+/* p3 */
+.col{flex:1;height:100%;border-radius:28px;padding:40px 38px}
+.col h3{margin:0 0 26px;font-size:26px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}
+.col li{list-style:none;font-size:30px;font-weight:600;margin:0 0 20px;display:flex;align-items:center;gap:16px}
+.col ul{margin:0;padding:0}
+.ok{width:38px;height:38px;border-radius:50%;background:var(--teal);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pen{width:38px;height:38px;border-radius:50%;background:#F5A623;display:inline-flex;align-items:center;justify-content:center;flex:none}
+/* p4 */
+.opt{flex:1;height:100%;padding:42px 32px;display:flex;flex-direction:column}
+.opt .ic{width:96px;height:96px;border-radius:26px;display:flex;align-items:center;justify-content:center;margin-bottom:30px}
+.opt h4{margin:0 0 14px;font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.opt p{margin:0;font-size:25px;line-height:1.4;color:var(--slate);font-weight:500}
+.opt .tag{margin-top:auto;font-size:20px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky)}
+/* p5 */
+.vote{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.vote .L{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#fff}
+.vote .t{font-size:40px;font-weight:800;letter-spacing:-1px}
+.vote .s{font-size:24px;color:var(--slate);font-weight:600}
+/* carousel */
+.cv h1{font-size:96px}
+.big{position:absolute;left:72px;right:72px;top:420px;bottom:180px;border-radius:40px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:0 70px}
+.code{font-family:"DejaVu Sans Mono",monospace;font-size:46px;color:var(--navy);background:#EEF5FB;border-radius:18px;padding:22px 30px;display:inline-block}
+.arrow{font-size:34px;font-weight:700;color:var(--sky);letter-spacing:2px;text-transform:uppercase;margin:34px 0 18px}
+.render{font-size:150px;color:var(--navy);line-height:1.2}
+.render .katex{font-size:1em}
+.row2{display:flex;gap:40px;align-items:center;justify-content:space-between}
+.num{position:absolute;right:72px;bottom:66px;font-size:24px;font-weight:700;color:var(--slate)}
+.swipe{font-size:26px;font-weight:700;color:var(--blue)}
+</style></head><body>
+<style>
+.pill.trust{background:var(--navy)}
+.steps{margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:26px;align-items:flex-start;font-size:36px;line-height:1.3;font-weight:600;color:var(--navy);margin:0 0 34px}
+.steps li .n{flex:none;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-4px}
+.why{margin-top:12px;border-top:2px solid var(--line);padding-top:30px;font-size:28px;line-height:1.4;color:var(--slate);font-weight:500}
+.why b{color:#0A8F94;letter-spacing:2px;text-transform:uppercase;font-size:22px;display:block;margin-bottom:8px}
+.big.top{justify-content:flex-start;padding-top:60px;top:400px}
+.cv h1{font-size:80px!important;letter-spacing:-2.5px}
+.quote{font-size:52px;line-height:1.25;font-weight:700;letter-spacing:-1px;color:var(--navy)}
+.quote::before{content:"\201C";display:block;font-size:150px;line-height:.6;color:var(--teal);margin-bottom:10px}
+.src{margin-top:40px;font-size:26px;line-height:1.4;color:var(--slate);font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:44px;align-items:stretch}
+.tile{padding:26px 30px;display:flex;flex-direction:column;gap:8px}
+.tile .ic{width:64px;height:64px;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.tile h4{margin:6px 0 0;font-size:34px;font-weight:800;letter-spacing:-.8px}
+.tile p{margin:0;font-size:24px;line-height:1.35;color:var(--slate);font-weight:600}
+.dark{background:linear-gradient(160deg,#003463,#0A4C8A)}
+.dark .brand,.dark h1,.dark .url{color:#fff}.dark h1 em{color:#15CDD2}.dark .sub{color:#BAF0F2}.dark .foot{border-color:rgba(255,255,255,.2)}
+.dark .chip{background:#15CDD2;border-color:#15CDD2}
+.mc{display:flex;align-items:center;gap:22px;background:#fff;border-radius:20px;padding:14px 24px;margin-bottom:16px}
+.mc .L{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;color:#fff}
+.mc .v{flex:none;width:120px;font-size:44px;color:var(--navy)}
+.mc .w{font-size:26px;font-weight:700;color:var(--slate)}
+.mc.right{border:4px solid #15CDD2}.mc.right .w{color:#0A8F94}.mc .v .katex{font-size:.8em}
+.layer{position:absolute;border-radius:30px;display:flex;align-items:flex-start;padding:26px 34px;font-size:30px;font-weight:800}
+.tag2{display:inline-block;font-size:23px;font-weight:700;color:#003463;background:#BAF0F2;padding:10px 20px;border-radius:999px;margin:0 10px 0 0}
+.li2{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:600;color:var(--navy);margin:0 0 22px}
+.no{width:38px;height:38px;border-radius:50%;background:#E8EEF4;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.strike{color:#8EA2B5;text-decoration:line-through;text-decoration-thickness:3px}
+</style>
+</head><body>
+<style>
+.g3{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:20px;padding:40px}
+.g3 .tile{padding:22px 28px;justify-content:center}
+.g3 .tile h4{margin:0;font-size:33px}
+.g3 .tile p{font-size:24px}
+.fcol{flex:1;height:100%;border-radius:28px;background:#fff;padding:30px 26px;display:flex;flex-direction:column;gap:16px}
+.fcol .lab{font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sky)}
+.fcol h4{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.6px;color:var(--navy);line-height:1.1}
+.bar{height:50px;border-radius:14px;background:#0067F8;display:flex;align-items:center;padding:0 16px;color:#fff;font-size:21px;font-weight:700}
+.bar.blank{background:#fff;border:3px dashed #9DB7CE;color:#7F97AD}
+.fcol .note{margin-top:auto;font-size:22px;line-height:1.35;color:var(--slate);font-weight:600}
+.qcard{display:flex;align-items:center;gap:28px;background:#fff;border-radius:26px;padding:30px 34px;margin-bottom:22px}
+.qcard .n{flex:none;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#fff}
+.qcard .t{font-size:38px;font-weight:800;letter-spacing:-.8px;color:var(--navy);line-height:1.15}
+</style>
+<style>
+.cmp{flex:1;height:100%;border-radius:28px;padding:40px 36px;display:flex;flex-direction:column;gap:18px}
+.cmp .lab{font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.cmp .q{font-size:40px;font-weight:800;line-height:1.15;letter-spacing:-1px}
+.cmp p{margin:0;font-size:26px;line-height:1.4;font-weight:600}
+.hb{display:flex;align-items:center;gap:20px;margin:0 0 20px}
+.hb .l{flex:none;width:290px;font-size:27px;font-weight:700;color:#fff;text-align:right}
+.hb .tr{flex:1;height:52px;border-radius:14px;background:rgba(255,255,255,.12);position:relative}
+.hb .f{position:absolute;left:0;top:0;bottom:0;border-radius:14px;background:#15CDD2}
+.hb .v{flex:none;width:90px;font-size:32px;font-weight:800;color:#BAF0F2}
+.tl{position:relative;height:100%;padding:60px 60px}
+.src2{font-size:21px;font-weight:600;color:var(--slate)}
+.compact .qcard{padding:20px 30px;margin-bottom:16px}.compact .qcard .n{width:62px;height:62px;font-size:30px}.compact .qcard .t{font-size:32px}
+</style>
+<div class="ab" id="w12-1">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Teaching tip</div></div>
+ <div class="head"><div class="kick">Checking for understanding</div><h1>Swap one question for a <em>better</em> one.</h1></div>
+ <div class="panel"><div class="in" style="align-items:stretch;gap:26px;padding:48px"><div class="cmp" style="background:rgba(255,255,255,.1);color:#fff"><div class="lab" style="color:#BAF0F2">Instead of</div><div class="q strike" style="color:#8EA2B5">"Does that make sense?"</div><p style="color:#BAF0F2">Most students nod. You learn very little.</p></div><div class="cmp card"><div class="lab" style="color:#0A8F94">Try</div><div class="q">"Why might someone disagree with this answer?"</div><p style="color:#4A6178">Or one exit question that every student answers before they leave.</p></div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Idea from teachers in <b>Education Week</b></div></div>
+</div>
+<div class="ab" id="w12-2">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill poll">Assessment</div></div>
+ <div class="head"><div class="kick">Retakes</div><h1>Four ways teachers make retakes <em>count.</em></h1></div>
+ <div class="panel"><div class="g2" style="position:absolute;inset:0;z-index:1"><div class="tile card"><div class="ic" style="background:#0067F8"><span style="color:#fff;font-size:30px;font-weight:800">1</span></div><h4>Correct first</h4><p>Fix each missed question and explain the mistake</p></div><div class="tile card"><div class="ic" style="background:#05A1D7"><span style="color:#fff;font-size:30px;font-weight:800">2</span></div><h4>Reflect</h4><p>A short form: what went wrong, what changes</p></div><div class="tile card"><div class="ic" style="background:#15CDD2"><span style="color:#fff;font-size:30px;font-weight:800">3</span></div><h4>Reteach</h4><p>Below the bar? Reteach before the retest</p></div><div class="tile card"><div class="ic" style="background:#0A8F94"><span style="color:#fff;font-size:30px;font-weight:800">4</span></div><h4>Cap or replace</h4><p>Decide up front how the new score counts</p></div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Shared by teachers in <b>WeAreTeachers HELPLINE</b></div></div>
+</div>
+<div class="ab" id="w12-3">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Teacher survey</div></div>
+ <div class="head"><div class="kick">Suspected AI use</div><h1>Most teachers start with a <em>conversation.</em></h1></div>
+ <div class="panel"><div class="in" style="display:block;padding:60px 56px"><div class="hb"><div class="l">Spoke to the student</div><div class="tr"><div class="f" style="width:77%"></div></div><div class="v">77%</div></div><div class="hb"><div class="l">Asked for a redo</div><div class="tr"><div class="f" style="width:35%"></div></div><div class="v">35%</div></div><div class="hb"><div class="l">Told a senior colleague</div><div class="tr"><div class="f" style="width:30%"></div></div><div class="v">30%</div></div><div class="hb"><div class="l">Alerted parents</div><div class="tr"><div class="f" style="width:18%"></div></div><div class="v">18%</div></div><div class="hb"><div class="l">Gave a sanction</div><div class="tr"><div class="f" style="width:13%"></div></div><div class="v">13%</div></div><div class="hb"><div class="l">No action</div><div class="tr"><div class="f" style="width:10%"></div></div><div class="v">10%</div></div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Teacher Tapp, secondary teachers in England, <b>May 2026</b></div></div>
+</div>
+<div class="ab" id="w13-1">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Teacher survey</div></div>
+ <div class="head"><div class="kick">Whole-class response</div><h1>Every student answers. Not just the <em>hands up.</em></h1></div>
+ <div class="panel"><div class="in" style="display:block;padding:44px 56px"><div style="color:#BAF0F2;font-size:26px;font-weight:700;margin:0 0 26px">Teachers who used mini whiteboards, by subject</div><div><div class="hb"><div class="l">Maths</div><div class="tr"><div class="f" style="width:80%"></div></div><div class="v">80%</div></div><div class="hb"><div class="l">Languages</div><div class="tr"><div class="f" style="width:80%"></div></div><div class="v">80%</div></div><div class="hb"><div class="l">Science</div><div class="tr"><div class="f" style="width:71%"></div></div><div class="v">71%</div></div><div class="hb"><div class="l">English</div><div class="tr"><div class="f" style="width:46%"></div></div><div class="v">46%</div></div><div class="hb"><div class="l">Humanities</div><div class="tr"><div class="f" style="width:46%"></div></div><div class="v">46%</div></div></div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Teacher Tapp, teachers in England, <b>Sept 2026</b></div></div>
+</div>
+<div class="ab" id="w13-2">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Teaching tip</div></div>
+ <div class="head"><div class="kick">Late work</div><h1>Two deadlines, <em>not one.</em></h1></div>
+ <div class="panel"><div class="tl"><svg width="816" height="500" viewBox="0 0 816 500"><line x1="40" y1="170" x2="776" y2="170" stroke="#BAF0F2" stroke-width="8" stroke-linecap="round"/><circle cx="250" cy="170" r="30" fill="#15CDD2"/><text x="250" y="90" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#fff">Preferred date</text><text x="250" y="250" text-anchor="middle" font-family="Inter" font-weight="600" font-size="24" fill="#BAF0F2">Most students</text><circle cx="600" cy="170" r="30" fill="#0067F8" stroke="#fff" stroke-width="6"/><text x="600" y="90" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#fff">Final deadline</text><text x="600" y="250" text-anchor="middle" font-family="Inter" font-weight="600" font-size="24" fill="#BAF0F2">Students who need it</text><rect x="40" y="320" width="360" height="140" rx="26" fill="#fff"/><text x="70" y="380" font-family="Inter" font-weight="800" font-size="30" fill="#003463">Exit tickets</text><text x="70" y="425" font-family="Inter" font-weight="600" font-size="24" fill="#4A6178">Due on time, every time</text><rect x="416" y="320" width="360" height="140" rx="26" fill="#fff"/><text x="446" y="380" font-family="Inter" font-weight="800" font-size="30" fill="#003463">Practice</text><text x="446" y="425" font-family="Inter" font-weight="600" font-size="24" fill="#4A6178">Late is fine, until the test</text></svg></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Ideas from teachers, <b>EdWeek Classroom Q&amp;A</b></div></div>
+</div>
+<div class="ab" id="w13-3">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill poll">Teacher debate</div></div>
+ <div class="head"><div class="kick">Homework</div><h1>Graded homework invites <em>copying.</em></h1></div>
+ <div class="panel"><div class="in" style="align-items:stretch;gap:26px;padding:48px"><div class="cmp card"><div class="lab" style="color:#0A8F94">Practice</div><div class="q">Ungraded</div><p style="color:#4A6178">Instant feedback. Retry until it's right. Nothing to gain from copying.</p></div><div class="cmp card"><div class="lab" style="color:#0067F8">Assessment</div><div class="q">Graded</div><p style="color:#4A6178">Done in class, where you can see the work happen.</p></div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Teachers on <b>Education Week</b>'s Facebook</div></div>
+</div>
+<div class="ab" id="w14-1">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Teaching tip</div></div>
+ <div class="head"><div class="kick">Modelling</div><h1>Model it live. Think out <em>loud.</em></h1></div>
+ <div class="panel"><div class="in compact" style="display:block;padding:44px 56px"><div class="qcard"><div class="n" style="background:#0067F8">1</div><div class="t">Write on the same page your students use</div></div><div class="qcard"><div class="n" style="background:#05A1D7">2</div><div class="t">Say your thinking as you go</div></div><div class="qcard"><div class="n" style="background:#15CDD2">3</div><div class="t">Make a deliberate mistake, then fix it</div></div><div class="qcard"><div class="n" style="background:#0A8F94">4</div><div class="t">Pens down while you model</div></div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Tips from teachers via <b>Teacher Tapp</b></div></div>
+</div>
+<div class="ab" id="w14-2">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Teacher survey</div></div>
+ <div class="head"><div class="kick">After an absence</div><h1>Back from an absence, and <em>overwhelmed.</em></h1></div>
+ <div class="panel"><div class="in compact" style="display:block;padding:40px 56px"><div style="color:#fff;font-size:58px;font-weight:800;letter-spacing:-2px">75%</div><div style="color:#BAF0F2;font-size:28px;font-weight:600;margin:0 0 22px">of ~300 teachers surveyed call chronic absence a major issue at their school</div><div><div class="qcard"><div class="n" style="background:#0067F8">1</div><div class="t">One page: what was missed</div></div><div class="qcard"><div class="n" style="background:#05A1D7">2</div><div class="t">A short practice set to catch up</div></div><div class="qcard"><div class="n" style="background:#15CDD2">3</div><div class="t">One check-in, not a pile of worksheets</div></div></div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">WeAreTeachers teacher survey, <b>Aug 2025</b></div></div>
+</div>
+<div class="ab" id="w14-3">
+ <div class="top"><div class="brand"><img src="logo.png">ClassKite</div><div class="pill insight">Teaching tip</div></div>
+ <div class="head"><div class="kick">Feedback timing</div><h1>Feedback only helps if there's time to <em>use it.</em></h1></div>
+ <div class="panel"><div class="in" style="align-items:stretch;gap:26px;padding:48px"><div class="cmp" style="background:rgba(255,255,255,.1);color:#fff"><div class="lab" style="color:#BAF0F2">Two weeks later</div><div class="q">"Oh. I got that wrong?"</div><p style="color:#BAF0F2">The class has moved on. The mistake stays.</p></div><div class="cmp card"><div class="lab" style="color:#0A8F94">While it still matters</div><div class="q">"Wrong. Let me try again."</div><p style="color:#4A6178">Fixed the same lesson, while the idea is fresh.</p></div></div></div>
+ <div class="foot"><div class="url">classkite.com</div><div class="chip">Ideas from teachers in <b>Education Week</b></div></div>
+</div>
+</body></html>
